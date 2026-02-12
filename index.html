@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Jarin · be my valentine? · Kuromi</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ----- BLACK ♥ RED ROSES THEME (mobile optimized) ----- */
+    body {
+      background: radial-gradient(circle at 50% 20%, #1f0a0a, #030101);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* red roses overlay — delicate */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 8% 30%, #b33e3e50 1.8px, transparent 2.5px),
+        radial-gradient(circle at 92% 65%, #c24b4b70 1.2px, transparent 3px),
+        radial-gradient(circle at 55% 88%, #a02f2f60 2px, transparent 4px),
+        radial-gradient(circle at 15% 72%, #8b1a1a70 1.5px, transparent 2.8px),
+        radial-gradient(circle at 78% 40%, #b33e3e50 2px, transparent 3.2px),
+        repeating-linear-gradient(45deg, #4d1a1a1a 0px, #4d1a1a1a 1.8px, transparent 1.8px, transparent 9px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .valentine-card {
+      max-width: 500px;
+      width: 100%;
+      background: #0b0202f5;
+      backdrop-filter: blur(3px);
+      border: 2.5px solid #b33b3b;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.9), 0 0 35px #6d1a1a80, inset 0 0 20px #2e0909;
+      border-radius: 48px 48px 36px 36px;
+      padding: 1.8rem 1.3rem;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ----- RED ROSES DECOR ----- */
+    .rose-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 0.2rem;
+      flex-wrap: wrap;
+    }
+    .rose-icon {
+      font-size: 2rem;
+      filter: drop-shadow(0 0 7px #d44);
+      animation: glowPulse 3s infinite alternate;
+    }
+    @keyframes glowPulse {
+      0% { filter: drop-shadow(0 0 3px #b33); }
+      100% { filter: drop-shadow(0 0 15px #ff5e5e); }
+    }
+
+    /* ----- PERSONAL QUESTION: JARIN ----- */
+    .personal-question {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-top: 0.3rem;
+      color: #ffdbdb;
+      text-shadow: 0 0 12px #c44, 0 0 28px #900, 2px 2px 5px black;
+      border-bottom: 3px dashed #b33;
+      padding-bottom: 0.5rem;
+      display: inline-block;
+      text-align: center;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+    .sub-line {
+      color: #e0adad;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      font-style: italic;
+      text-shadow: 0 2px 4px #200;
+      text-align: center;
+    }
+
+    /* ----- K U R O M I  D O L L (with balloon animation) ----- */
+    .kuromi-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.2rem 0 0.5rem;
+      width: 100%;
+      position: relative;
+    }
+
+    .kuromi-doll {
+      position: relative;
+      width: 220px;
+      height: 200px;
+      filter: drop-shadow(0 8px 12px #1f0303);
+      transform: scale(0.96);
+      transition: transform 0.2s;
+    }
+
+    /* base head */
+    .kuromi-head {
+      position: relative;
+      width: 140px;
+      height: 130px;
+      background: linear-gradient(145deg, #4d3131, #2b1919);
+      border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%;
+      border: 6px solid #1e0404;
+      top: 12px;
+      left: 40px;
+      box-shadow: 0 0 0 4px #631d1d40, inset 0 -8px 0 #1f0505;
+    }
+
+    /* ears with roses */
+    .ear {
+      position: absolute;
+      width: 48px;
+      height: 56px;
+      background: #382121;
+      border: 5px solid #120101;
+      top: -12px;
+      border-radius: 70% 30% 60% 40% / 50% 60% 40% 50%;
+    }
+    .ear-left {
+      left: 20px;
+      transform: rotate(-25deg);
+      background: linear-gradient(130deg, #462b2b, #231313);
+    }
+    .ear-right {
+      left: 112px;
+      transform: rotate(25deg);
+      background: linear-gradient(230deg, #462b2b, #231313);
+    }
+    .ear-rose {
+      position: absolute;
+      font-size: 1.4rem;
+      top: 10px;
+      left: 8px;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 0 5px #d33);
+    }
+
+    /* face */
+    .eyes {
+      position: absolute;
+      top: 48px;
+      display: flex;
+      gap: 26px;
+      left: 32px;
+    }
+    .eye {
+      width: 16px;
+      height: 22px;
+      background: #0f0000;
+      border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+      border: 2px solid #3a0101;
+    }
+    .skull-mark {
+      position: absolute;
+      top: 80px;
+      left: 72px;
+      font-size: 1.9rem;
+      color: #ffe0e0;
+      text-shadow: 0 0 10px red, 0 0 16px #b33;
+    }
+    .red-bow {
+      position: absolute;
+      top: -10px;
+      left: 50px;
+      font-size: 2.4rem;
+      transform: rotate(-10deg);
+      filter: drop-shadow(0 0 8px #b35858);
+    }
+
+    /* hands */
+    .kuromi-hand {
+      position: absolute;
+      width: 26px;
+      height: 30px;
+      background: #5a3a3a;
+      border-radius: 40% 60% 30% 70% / 40% 50% 50% 60%;
+      border: 3px solid #1c0303;
+      top: 98px;
+      left: 112px;
+      transform: rotate(-30deg);
+      z-index: 15;
+    }
+    .hand-right {
+      left: 138px;
+      top: 96px;
+      transform: rotate(10deg);
+    }
+
+    /* ----- BALLOON SECTION (RED HEART) ----- */
+    .string {
+      position: absolute;
+      width: 3.5px;
+      height: 65px;
+      background: #4b1e1e;
+      top: 80px;
+      left: 150px;
+      z-index: 20;
+      transform: rotate(4deg);
+      transition: all 0.4s ease;
+    }
+
+    /* THE HEART BALLOON — initially hidden */
+    .balloon-heart {
+      position: absolute;
+      top: -6px;
+      left: 123px;
+      font-size: 4rem;
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 0 18px #ff5e5e);
+      z-index: 30;
+      text-shadow: 0 6px 8px #2b0202;
+      opacity: 0;
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* when YES clicked — show balloon + float */
+    .kuromi-doll.show-balloon .balloon-heart {
+      opacity: 1;
+      transform: rotate(-4deg) scale(1.1);
+      animation: float 2.2s infinite alternate;
+    }
+    .kuromi-doll.show-balloon .string {
+      background: #a13535;
+      box-shadow: 0 0 12px #ff8888;
+    }
+
+    @keyframes float {
+      0% { transform: rotate(-6deg) translateY(0px) scale(1); }
+      100% { transform: rotate(-3deg) translateY(-10px) scale(1.08); }
+    }
+
+    /* extra rose */
+    .extra-rose {
+      position: absolute;
+      top: -18px;
+      left: 178px;
+      font-size: 30px;
+      filter: drop-shadow(0 0 10px red);
+      transform: rotate(20deg);
+      opacity: 0.6;
+    }
+
+    /* petals */
+    .petals {
+      position: absolute;
+      bottom: -8px;
+      left: 30px;
+      font-size: 2.2rem;
+      opacity: 0.7;
+      color: #c24444;
+      filter: drop-shadow(0 0 6px red);
+    }
+
+    /* ----- BUTTONS (YES clickable / NO unclickable) ----- */
+    .button-couple {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.3rem;
+      margin: 0.8rem 0 0.5rem;
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      letter-spacing: 5px;
+      background: #2c0a0a;
+      color: #ffe6e6;
+      border: 2.5px solid #b32b2b;
+      box-shadow: 0 8px 0 #3a0303, 0 8px 20px black;
+      text-shadow: 0 0 16px #ffa2a2;
+      -webkit-tap-highlight-color: transparent;
+      flex: 0 1 auto;
+      min-width: 140px;
+      transition: 0.1s ease;
+    }
+
+    .btn-yes {
+      background: #8b1a1a;
+      border-color: #ff9494;
+      box-shadow: 0 8px 0 #3a0303, 0 8px 20px black, 0 0 20px #ff4f4f;
+      cursor: pointer;
+    }
+    .btn-yes:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 0 #3a0303, 0 8px 20px black, 0 0 25px #ff4f4f;
+    }
+
+    /* ----- NO BUTTON — UNCLICKABLE (no pointer, no hover effect) ----- */
+    .btn-no {
+      background: #2a0e0e;
+      border-color: #5f2a2a;
+      box-shadow: 0 8px 0 #1f0505, 0 8px 15px black;
+      opacity: 0.7;
+      cursor: not-allowed;
+      pointer-events: none;  /* ← makes it completely unclickable */
+      filter: grayscale(40%);
+    }
+
+    /* ----- "LET'S GO ON A DATE" message (hidden until YES) ----- */
+    .date-message {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffcaca;
+      text-shadow: 0 0 20px #ff6f6f, 0 0 40px #b33, 2px 2px 6px black;
+      background: #1f0404b0;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      border: 2px solid #ff9494;
+      backdrop-filter: blur(4px);
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+      letter-spacing: 4px;
+      display: none;  /* hidden by default */
+      width: 100%;
+      text-align: center;
+      word-break: break-word;
+      box-shadow: inset 0 0 15px #a13535, 0 0 25px red;
+    }
+
+    .date-message.show {
+      display: block;
+      animation: glowText 2s infinite alternate;
+    }
+
+    @keyframes glowText {
+      0% { text-shadow: 0 0 15px #ff6f6f, 0 0 30px #b33; }
+      100% { text-shadow: 0 0 25px #ffaaaa, 0 0 55px #ff4f4f; }
+    }
+
+    /* response message (smaller, optional) */
+    .response-message {
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      color: #ffd9d9;
+      text-shadow: 0 0 6px #f44;
+      background: #1f0404b0;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      border-left: 6px solid #d94343;
+      border-right: 6px solid #b32b2b;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* rose corner */
+    .rose-corner {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 0.8rem;
+      color: #ac3c3c;
+      font-size: 1.7rem;
+    }
+
+    .signature {
+      color: #6b2d2d;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      border-top: 1px solid #5f1f1f;
+      padding-top: 8px;
+      width: 100%;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    /* ----- MOBILE OPTIMIZATION ----- */
+    @media (max-width: 400px) {
+      .valentine-card { padding: 1.3rem 0.9rem; }
+      .btn { font-size: 1.8rem; padding: 0.6rem 1.2rem; min-width: 120px; }
+      .personal-question { font-size: 1.8rem; }
+      .kuromi-doll { transform: scale(0.82); margin: -10px 0; }
+      .date-message { font-size: 1.7rem; }
+    }
+    @media (max-height: 650px) and (orientation: landscape) {
+      .kuromi-doll { transform: scale(0.7); margin: -20px 0; }
+    }
+    .btn:focus { outline: none; }
+  </style>
+</head>
+<body>
+  <div class="valentine-card">
+
+    <!-- top red roses -->
+    <div class="rose-row">
+      <span class="rose-icon">🌹</span>
+      <span class="rose-icon">🥀</span>
+      <span class="rose-icon">🌹</span>
+      <span class="rose-icon">🌺</span>
+      <span class="rose-icon">🌹</span>
+    </div>
+
+    <!-- === QUESTION: Jarin will you be my valentine? === -->
+    <h1 class="personal-question">Jarin will you be my valentine?</h1>
+    <div class="sub-line">( Kuromi waits with a secret heart )</div>
+
+    <!-- ===== K U R O M I + HEART BALLOON (appears on YES) ===== -->
+    <div class="kuromi-container">
+      <div id="kuromiDoll" class="kuromi-doll">
+
+        <!-- kuromi head with roses -->
+        <div class="kuromi-head">
+          <div class="ear ear-left"><span class="ear-rose">🌹</span></div>
+          <div class="ear ear-right"><span class="ear-rose">🥀</span></div>
+          <span class="red-bow">🎀</span>
+          <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+          <span class="skull-mark">💀</span>
+          <span style="position:absolute; top:68px; left:22px; color:#b3444480; font-size:22px;">🩷</span>
+          <span style="position:absolute; top:68px; left:100px; color:#b3444480; font-size:22px;">🩷</span>
+        </div>
+
+        <!-- hands -->
+        <div class="kuromi-hand"></div>
+        <div class="kuromi-hand hand-right"></div>
+
+        <!-- balloon string -->
+        <div class="string"></div>
+
+        <!-- RED HEART BALLOON (hidden until YES) -->
+        <span class="balloon-heart">❤️🎈</span>
+
+        <!-- floating rose -->
+        <span class="extra-rose">🌹</span>
+        <!-- petals -->
+        <span class="petals">🌹🥀🌹</span>
+      </div>
+    </div>
+
+    <!-- =====  Y E S  (clickable)  &  N O  (UNCLICKABLE) ===== -->
+    <div class="button-couple">
+      <button id="btnYes" class="btn btn-yes">YES</button>
+      <button class="btn btn-no">NO</button>  <!-- no id, pointer-events: none -->
+    </div>
+
+    <!-- "LET'S GO ON A DATE" message (hidden until YES) -->
+    <div id="dateMessage" class="date-message">
+      ✨ Let's go on a date! ✨
+    </div>
+
+    <!-- cute response (optional, sets mood) -->
+    <div id="responseBox" class="response-message">
+      🖤🌹 Jarin, will you be my valentine?
+    </div>
+
+    <!-- black & red roses footer -->
+    <div class="rose-corner">
+      <span>🖤</span>
+      <span>🌹🌹🥀</span>
+      <span>🖤</span>
+    </div>
+    <div class="signature">
+      🥀 BLACK ROSES · KUROMI'S HEART · FOR JARIN 🥀
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ---- ELEMENTS ----
+      const yesBtn = document.getElementById('btnYes');
+      const kuromiDoll = document.getElementById('kuromiDoll');
+      const dateMessage = document.getElementById('dateMessage');
+      const responseEl = document.getElementById('responseBox');
+
+      // ---- YES CLICK : RED HEART BALLOON + "LET'S GO ON A DATE" + sweet message ----
+      yesBtn.addEventListener('click', function() {
+        // 1. show balloon animation on Kuromi
+        kuromiDoll.classList.add('show-balloon');
+        
+        // 2. display "Let's go on a date!" with animation
+        dateMessage.classList.add('show');
+        
+        // 3. update response text with joyful message
+        responseEl.textContent = "❤️ Yay! Kuromi gives you a red heart balloon! ❤️";
+        responseEl.style.borderLeftColor = "#ff8585";
+        responseEl.style.borderRightColor = "#c93636";
+        responseEl.style.background = "#330c0cf0";
+      });
+
+      // ---- NO BUTTON IS UNCLICKABLE (handled by CSS: pointer-events: none) ----
+      // no event listener attached, no ID, pure CSS lock
+
+      // ---- initial state: balloon hidden, date message hidden ----
+      kuromiDoll.classList.remove('show-balloon');
+      dateMessage.classList.remove('show');
+      responseEl.textContent = "🖤🌹 Jarin, will you be my valentine?";
+    })();
+  </script>
+
+  <!-- 
+    💘 EXACT REQUIREMENTS:
+    - Question: "Jarin will you be my valentine?"
+    - YES button clickable → Kuromi gives red heart balloon animation
+    - NO button is NOT clickable (CSS pointer-events: none, cursor: not-allowed)
+    - After YES, below balloon: "Let's go on a date!" appears
+    - Black & red roses theme, mobile optimized
+    - Single file HTML
+  -->
+</body>
+</html>
